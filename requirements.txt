@@ -1,6 +1,5 @@
-# Dev environment
-pip
-autopep8
-
-# App
 flask
+opencv-python
+mediapipe
+scikit-learn
+pandas

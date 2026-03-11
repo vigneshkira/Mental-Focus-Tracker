@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Focus Tracker</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #container {
+            display: flex;
+            gap: 20px;
+        }
+
+        #video-container {
+            border: 2px solid black;
+        }
+
+        #info-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mental Focus Tracker</h1>
+    <div id="container">
+        <div id="video-container">
+            <img src="{{ url_for('video_feed') }}" width="640" height="480">
+        </div>
+        <div id="info-container">
+            <h2>Focus Status: <span id="focus-status">...</span></h2>
+            <h2>Focus Score: <span id="focus-score">...</span>%</h2>
+        </div>
+    </div>
+
+    <script>
+        const focusStatusEl = document.getElementById('focus-status');
+        const focusScoreEl = document.getElementById('focus-score');
+
+        function updateInfo() {
+            fetch('/info')
+                .then(response => response.json())
+                .then(data => {
+                    focusStatusEl.textContent = data.focus_status;
+                    focusScoreEl.textContent = data.focus_score;
+                });
+        }
+
+        // Update every 2 seconds
+        setInterval(updateInfo, 2000);
+    </script>
+</body>
+</html>
